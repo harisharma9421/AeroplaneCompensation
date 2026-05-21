@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: dgca-compensation-api
+    env: docker
+    rootDir: .
+    dockerfilePath: deployment/Dockerfile
+    plan: standard
+    healthCheckPath: /health
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: CORS_ORIGINS
+        value: https://dgca-compensation.vercel.app
